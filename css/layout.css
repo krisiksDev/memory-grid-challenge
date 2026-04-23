@@ -1,0 +1,180 @@
+/* =============================================
+   layout.css — Structure générale de la page
+   ============================================= */
+
+body {
+  min-height: 100vh;
+}
+
+/* Conteneur principal */
+#game-wrap {
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 100vh;
+  transition: var(--bg-transition);
+}
+
+/* Badge de difficulté */
+#level-badge {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Barre du haut : stats */
+#top-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Cartes statistiques */
+.stat-card {
+  background: var(--stat-bg);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  min-width: 72px;
+  border: 0.5px solid var(--stat-border);
+}
+
+.stat-card--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stat-val {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Vies */
+#lives-display {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.heart {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: opacity 0.3s;
+}
+
+.heart.dead {
+  opacity: 0.18;
+}
+
+/* Essais */
+#attempts-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.attempt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--attempt-default);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.attempt-dot.used {
+  background: var(--attempt-used);
+}
+
+/* Message d'état */
+#message {
+  font-size: 15px;
+  color: var(--text-muted);
+  min-height: 22px;
+  text-align: center;
+}
+
+#message.good  { color: var(--text-good);  font-weight: 500; }
+#message.bad   { color: var(--text-bad);   font-weight: 500; }
+#message.info  { color: var(--text-info);  font-weight: 500; }
+
+/* Bouton démarrer */
+#action-btn {
+  padding: 0.6rem 2rem;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background 0.15s, transform 0.08s;
+}
+
+#action-btn:hover    { background: rgba(255, 255, 255, 0.22); }
+#action-btn:active   { transform: scale(0.97); }
+#action-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Overlay + Modal Game Over */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#overlay.hidden { display: none; }
+
+#modal {
+  background: var(--modal-bg);
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+  border: 0.5px solid var(--modal-border);
+}
+
+#modal h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+
+#modal p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 1.25rem;
+}
+
+#modal-btn {
+  padding: 0.55rem 1.75rem;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#modal-btn:hover { background: rgba(255, 255, 255, 0.2); }

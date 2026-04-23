@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Grid Game</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/grid.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div id="game-wrap">
+
+    <div id="level-badge">Facile</div>
+
+    <div id="top-bar">
+      <div class="stat-card">
+        <div class="stat-label">Niveau</div>
+        <div class="stat-val" id="level-val">1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Score</div>
+        <div class="stat-val" id="score-val">0</div>
+      </div>
+      <div class="stat-card stat-card--center">
+        <div class="stat-label">Vies</div>
+        <div id="lives-display">
+          <div class="heart" id="h1"></div>
+          <div class="heart" id="h2"></div>
+          <div class="heart" id="h3"></div>
+        </div>
+      </div>
+      <div class="stat-card stat-card--center">
+        <div class="stat-label">Essais</div>
+        <div id="attempts-wrap">
+          <div class="attempt-dot" id="a1"></div>
+          <div class="attempt-dot" id="a2"></div>
+          <div class="attempt-dot" id="a3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="progress-wrap"></div>
+    <div id="message">Appuie sur Démarrer !</div>
+    <div id="grid-container"></div>
+    <button id="action-btn">Démarrer</button>
+
+  </div>
+
+  <!-- Overlay Game Over -->
+  <div id="overlay" class="hidden">
+    <div id="modal">
+      <h2 id="modal-title">Game Over</h2>
+      <p id="modal-desc">Niveau 1 — 0 points</p>
+      <button id="modal-btn">Rejouer</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

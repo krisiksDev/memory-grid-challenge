@@ -1,0 +1,39 @@
+/* =============================================
+   ui.css — Responsive & ajustements visuels fins
+   ============================================= */
+
+/* --- Responsive mobile --- */
+@media (max-width: 400px) {
+  #top-bar {
+    gap: 0.5rem;
+  }
+
+  .stat-card {
+    min-width: 60px;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .stat-val {
+    font-size: 17px;
+  }
+}
+
+/* --- Scrollbar discrète --- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* --- Sélection de texte désactivée sur la grille --- */
+#grid-container {
+  user-select: none;
+  -webkit-user-select: none;
+}

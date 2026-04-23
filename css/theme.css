@@ -1,0 +1,70 @@
+/* =============================================
+   theme.css — Variables CSS & couleurs par difficulté
+   ============================================= */
+
+:root {
+  /* Transitions de fond */
+  --bg-transition: background 0.8s ease;
+
+  /* Couleurs des cellules */
+  --cell-default-bg:     rgba(255, 255, 255, 0.08);
+  --cell-default-border: rgba(255, 255, 255, 0.18);
+  --cell-hover-bg:       rgba(255, 255, 255, 0.15);
+  --cell-lit-bg:         #ffffff;
+  --cell-selected-bg:    rgba(255, 255, 255, 0.55);
+  --cell-correct-bg:     #ffffff;
+  --cell-wrong-bg:       rgba(255, 80, 80, 0.75);
+  --cell-wrong-border:   rgba(255, 80, 80, 1);
+  --cell-missed-bg:      rgba(255, 255, 255, 0.25);
+
+  /* Couleurs UI */
+  --text-primary:        #ffffff;
+  --text-muted:          rgba(255, 255, 255, 0.6);
+  --text-bad:            rgba(255, 140, 140, 1);
+  --text-good:           #ffffff;
+  --text-info:           rgba(255, 255, 255, 0.9);
+
+  /* Carte stat */
+  --stat-bg:             rgba(255, 255, 255, 0.12);
+  --stat-border:         rgba(255, 255, 255, 0.2);
+
+  /* Modal */
+  --modal-bg:            #1a1a1a;
+  --modal-border:        rgba(255, 255, 255, 0.15);
+  --overlay-bg:          rgba(0, 0, 0, 0.65);
+
+  /* Points de progression */
+  --dot-border:          rgba(255, 255, 255, 0.5);
+  --dot-filled:          #ffffff;
+
+  /* Essais */
+  --attempt-default:     rgba(255, 255, 255, 0.5);
+  --attempt-used:        rgba(255, 100, 100, 0.9);
+}
+
+/* ---- Fonds par difficulté (appliqués via JS sur #game-wrap) ---- */
+
+/* Facile  : niveaux 1–3  — Vert */
+.bg-easy {
+  background: linear-gradient(160deg, #1a3d1a 0%, #2d6e2d 50%, #3a8c3a 100%);
+}
+
+/* Commun  : niveaux 4–6  — Bleu */
+.bg-common {
+  background: linear-gradient(160deg, #1a2a3d 0%, #2d4e6e 50%, #2a5c8c 100%);
+}
+
+/* Difficile : niveaux 7–8  — Jaune/Doré */
+.bg-hard {
+  background: linear-gradient(160deg, #3d3a1a 0%, #6e6420 50%, #8c7c2a 100%);
+}
+
+/* Très difficile : niveaux 9–12  — Orange */
+.bg-vhard {
+  background: linear-gradient(160deg, #3d2a1a 0%, #6e4a20 50%, #8c5e2a 100%);
+}
+
+/* Hardcore : niveaux 13+  — Rouge */
+.bg-hardcore {
+  background: linear-gradient(160deg, #3d1a1a 0%, #6e2020 50%, #8c2a2a 100%);
+}

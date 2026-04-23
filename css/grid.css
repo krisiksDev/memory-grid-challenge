@@ -1,0 +1,95 @@
+/* =============================================
+   grid.css — Grille de jeu et états des cellules
+   ============================================= */
+
+/* Conteneur de la grille */
+#grid-container {
+  display: grid;
+  gap: 7px;
+}
+
+/* Cellule de base */
+.cell {
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.08s, border-color 0.1s;
+  background: var(--cell-default-bg);
+  border: 1.5px solid var(--cell-default-border);
+}
+
+/* Hover uniquement sur cellules jouables */
+.cell:hover:not(.disabled):not(.user-selected):not(.wrong) {
+  transform: scale(1.04);
+  background: var(--cell-hover-bg);
+}
+
+/* --- États de la cellule --- */
+
+/* Allumée pendant la phase de mémorisation */
+.cell.lit {
+  background: var(--cell-lit-bg);
+  border-color: var(--cell-lit-bg);
+}
+
+/* Correctement sélectionnée par le joueur */
+.cell.user-selected {
+  background: var(--cell-selected-bg);
+  border-color: rgba(255, 255, 255, 0.8);
+  pointer-events: none; /* Ne peut plus être recliquée */
+}
+
+/* Validée en fin de niveau */
+.cell.correct {
+  background: var(--cell-correct-bg);
+  border-color: var(--cell-correct-bg);
+}
+
+/* Mauvais choix du joueur */
+.cell.wrong {
+  background: var(--cell-wrong-bg);
+  border-color: var(--cell-wrong-border);
+  pointer-events: none;
+  animation: shake 0.3s ease;
+}
+
+/* Case du motif non trouvée (révélée après épuisement des essais) */
+.cell.missed {
+  background: var(--cell-missed-bg);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Désactivée (pendant la mémorisation ou les transitions) */
+.cell.disabled {
+  pointer-events: none;
+}
+
+/* --- Animations --- */
+
+@keyframes shake {
+  0%,  100% { transform: translateX(0); }
+  25%        { transform: translateX(-4px); }
+  75%        { transform: translateX(4px); }
+}
+
+/* --- Points de progression --- */
+
+#progress-wrap {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 14px;
+}
+
+.prog-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dot-border);
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.prog-dot.filled {
+  background: var(--dot-filled);
+  border-color: var(--dot-filled);
+}
